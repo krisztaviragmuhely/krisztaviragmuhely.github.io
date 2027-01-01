@@ -1,6 +1,6 @@
-// A Google Apps Script éles /exec címe az összekötés beállítása után kerül ide.
+// Éles Google Apps Script rendelésfogadó; a rendelési táblázat privát.
 window.CheckoutConfig = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbwn47dYZefgNahwJzdp9JgwlHAm7SkwFMxdF9Va5lKxZEpsROHrhZ9A9Lsa4UbMZwTLrQ/exec",
   glsBelow31Allowed: true,
   shipping: [
     {id:"pickup",label:"Személyes átvétel a Kriszta Virágműhelyben",carrier:"Személyes átvétel",fee:0,codFee:0,payments:["transfer","cod"],address:"none"},
