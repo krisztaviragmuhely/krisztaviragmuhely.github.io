@@ -16,7 +16,7 @@ Magyar nyelvű statikus honlapterv az algyői virágműhelynek. A megjelenést a
 
 ## Készletfrissítés
 
-A növények adatait a `data/adatbazis.xlsx` fájlban szerkeszd, a képeket az `assets/img/` mappába töltsd fel. Az Excel használatának részleteit alább találod.
+A növények adatait a Google Drive-táblázatban szerkeszd, a képeket az `assets/img/` mappába töltsd fel. Az Excel használatának részleteit alább találod.
 
 ## GitHub és közzététel
 
@@ -30,10 +30,15 @@ A GitHub Pages feltételei korlátozzák az online üzleti és az elsősorban ke
 
 ## Excel-alapú katalógus
 
-A honlap a `data/adatbazis.xlsx` fájlból olvas. Az a munkalap az adatforrás, amelynek fejlécében szerepel a `Magyar név`, `Kategória` és `Kép` oszlop. Egy sor egy növény. A további segédmunkalapokat figyelmen kívül hagyja.
+A honlap a megosztott Google Drive-táblázatból olvas. Az a munkalap az adatforrás, amelynek fejlécében szerepel a `Magyar név`, `Kategória` és `Kép` oszlop. Egy sor egy növény. A további segédmunkalapokat figyelmen kívül hagyja.
 
 A képeket az `assets/img/` mappába töltsd fel. A `Kép` oszlop lehet teljes útvonal, például `assets/img/kasvirag.jpg`, vagy fájlnév, például `kasvirag.jpg`. A fájlnév kis- és nagybetűi egyezzenek. Üres vagy hibás kép esetén Fotó hamarosan jelenik meg.
 
 A szűrők az Excelből töltik fel az értékeket. A Szín a Virágszín oszlopra épül, a Virágzási időszak pedig a Virágzási idő kezdete és Virágzási idő vége közötti hónapokat tartalmazza. A menü szárazságtűrő csoportjai a Jó és Kiváló besorolásokat foglalják össze. Az ár, készlet és cserépméret hiányzó értékei Nincs megadva jelzést kapnak.
 
 Az ÁSZF oldalon egyelőre a feltöltésre váró dokumentum jelzése található. A fejléc az assets/img/logo.jpg logót használja, amely a Virágműhely nyilvános Facebook-profilképének másolata.
+
+
+Aktív adatforrás: https://docs.google.com/spreadsheets/d/1a70SaRj__mf-04p90CWJfDozJgLjAGuG/edit
+
+Az oldal megnyitáskor tölti le az aktuális táblázatot. A megosztásnak bejelentkezés nélkül olvashatónak kell maradnia. A képek jelenleg a GitHubon vannak. Külső képekhez közvetlen, nyilvános HTTPS-kép-URL-t adj a Kép oszlopban. Egy Google Drive mappa neve és fájlnév önmagában nem közvetlen webes kép-URL. A Drive-os képfájlok megosztási linkjeit a képek átköltöztetésekor külön kell ellenőrizni.

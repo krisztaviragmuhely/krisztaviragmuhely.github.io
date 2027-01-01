@@ -19,7 +19,7 @@ window.PlantCatalog = (() => {
   }
   async function load() {
     if (!pending) pending = (async () => {
-      const response = await fetch("data/adatbazis.xlsx", {cache:"no-cache"});
+      const response = await fetch("https://docs.google.com/spreadsheets/d/1a70SaRj__mf-04p90CWJfDozJgLjAGuG/export?format=xlsx", {cache:"no-store", credentials:"omit"});
       if (!response.ok) throw new Error("Az Excel nem érhető el.");
       const book = XLSX.read(await response.arrayBuffer(), {type:"array"});
       const sheet = book.SheetNames.map(name => book.Sheets[name]).find(sheet => {
