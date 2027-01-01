@@ -13,7 +13,7 @@ summary{cursor:pointer}
 .browse-menu a:hover{background:var(--pink);border-radius:.3rem}
 .browse-menu hr{border:0;border-top:1px solid var(--line);margin:.5rem}
 .header-center{display:grid;gap:.45rem;justify-items:center}
-.phone{font-weight:700;color:var(--olive);text-decoration:none;white-space:nowrap}
+.phone{font-size:1.2rem;font-weight:700;color:var(--olive);text-decoration:none;white-space:nowrap}
 .ring{display:inline-block;font-size:1.4rem;animation:ring 4s ease-in-out infinite}
 @keyframes ring{0%,12%,100%{transform:rotate(0)}3%,9%{transform:rotate(15deg)}6%{transform:rotate(-15deg)}}
 .header-search{display:flex;border:1px solid var(--line);background:white;border-radius:2rem;overflow:hidden;width:min(100%,410px)}
