@@ -25,11 +25,19 @@
       image.src = path;
       picture.append(image);
     } else picture.append(element("span","Fotó hamarosan"));
-    card.append(picture);
+    const pictureLink = element("a");
+    pictureLink.href = KrShop.detailsUrl(row);
+    pictureLink.setAttribute("aria-label", row["Magyar név"] + " adatlapja");
+    pictureLink.append(picture);
+    card.append(pictureLink);
     const body = element("div", undefined, "card-body");
     body.append(element("p",row["Kategória"],"eyebrow"),
       element("h2",row["Magyar név"] || row["Tudományos név"]),
       element("p",row["Tudományos név"],"latin"));
+    const heading = body.querySelector("h2");
+    const titleLink = element("a",heading.textContent,"plant-link");
+    titleLink.href = KrShop.detailsUrl(row);
+    heading.replaceChildren(titleLink);
     const table = element("table",undefined,"plant-facts");
     const tableBody = element("tbody");
     for (const label of ["Magasság","Virágszín","Cserép méret"]) {
@@ -45,6 +53,7 @@
     const price = rawPrice ? (Number.isFinite(numericPrice) ? new Intl.NumberFormat("hu-HU",{style:"currency",currency:"HUF",maximumFractionDigits:0}).format(numericPrice) : rawPrice + " Ft") : "Nincs megadva";
     body.append(table,element("p","Ár: " + price,"plant-price"),
       element("p",row["Raktáron"] === "" ? "Raktáron: nincs megadva" : "Raktáron (" + row["Raktáron"] + " db)","plant-stock"));
+    body.append(KrShop.controls(row));
     card.append(body);
     grid.append(card);
   }
