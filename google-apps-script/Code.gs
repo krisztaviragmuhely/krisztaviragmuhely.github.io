@@ -76,7 +76,7 @@ function shippingQuote_(shippingId,payment,lines) {
   } else if (shippingId === "gls") {
     let kilograms = 0;
     lines.forEach(line=>{
-      const weight = catalogNumber_(line.row["Csomagsúly kg"]);
+      const weight = catalogNumber_(line.row["Súly (g)"]) / 1000;
       if (!(weight > 0)) throw new Error("A GLS-szállításhoz hiányzik egy növény csomagsúlya.");
       kilograms += weight * line.quantity;
     });
