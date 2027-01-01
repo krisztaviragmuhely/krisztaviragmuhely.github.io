@@ -28,3 +28,14 @@ A GitHub Pages feltételei korlátozzák az online üzleti és az elsősorban ke
 
 - GitHub Pages beállítás: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 - GitHub Pages használati korlátai: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+
+
+## Excel-alapú katalógus
+
+A honlap a `data/adatbazis.xlsx` fájlból olvas. Az a munkalap az adatforrás, amelynek fejlécében szerepel a `Magyar név`, `Kategória` és `Kép` oszlop. Egy sor egy növény. A további segédmunkalapokat figyelmen kívül hagyja.
+
+A képeket az `assets/img/` mappába töltsd fel. A `Kép` oszlop lehet teljes útvonal, például `assets/img/kasvirag.jpg`, vagy fájlnév, például `kasvirag.jpg`. A fájlnév kis- és nagybetűi egyezzenek. Üres vagy hibás kép esetén Fotó hamarosan jelenik meg.
+
+A szűrők az Excelből töltik fel az értékeket. A Szín a Virágszín oszlopra épül, a Virágzási időszak pedig a Virágzási idő kezdete és Virágzási idő vége közötti hónapokat tartalmazza. A menü szárazságtűrő csoportjai a Jó és Kiváló besorolásokat foglalják össze. Az ár, készlet és cserépméret hiányzó értékei Nincs megadva jelzést kapnak.
+
+Az ÁSZF oldalon egyelőre a feltöltésre váró dokumentum jelzése található. A fejléc a korábbi K-monogramot használja, a végleges logófájlt az assets/img/ mappába lehet feltölteni.

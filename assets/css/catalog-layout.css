@@ -1,0 +1,44 @@
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.site-header{background:var(--paper);position:relative;z-index:5}
+.site-header .header-inner{width:min(96%,1510px);margin:auto;display:grid;grid-template-columns:auto minmax(230px,1fr) auto;gap:2rem;padding:1.2rem 0}
+.header-brand{display:flex;align-items:center;gap:1rem}
+.brand{font-size:1.25rem;line-height:1.05;white-space:nowrap}
+.mark{width:3.3rem;height:3.3rem;flex-shrink:0;border:1px solid #dcb4c2}
+.browse-menu{position:relative}
+summary{cursor:pointer}
+.browse-menu summary{list-style:none;padding:.6rem .5rem;font-weight:600;white-space:nowrap}
+.browse-menu summary::-webkit-details-marker{display:none}
+.browse-menu nav{position:absolute;top:calc(100% + .8rem);left:0;display:block;width:295px;max-height:75vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:.7rem;box-shadow:0 12px 35px #30252a22;padding:.6rem;z-index:10}
+.browse-menu a{display:block;padding:.42rem .8rem;font-size:.94rem}
+.browse-menu a:hover{background:var(--pink);border-radius:.3rem}
+.browse-menu hr{border:0;border-top:1px solid var(--line);margin:.5rem}
+.header-center{display:grid;gap:.45rem;justify-items:center}
+.phone{font-weight:700;color:var(--olive);text-decoration:none;white-space:nowrap}
+.ring{display:inline-block;font-size:1.4rem;animation:ring 4s ease-in-out infinite}
+@keyframes ring{0%,12%,100%{transform:rotate(0)}3%,9%{transform:rotate(15deg)}6%{transform:rotate(-15deg)}}
+.header-search{display:flex;border:1px solid var(--line);background:white;border-radius:2rem;overflow:hidden;width:min(100%,410px)}
+.header-search input{min-width:0;width:100%;border:0;background:transparent;padding:.65rem 1rem;font:inherit}
+.header-search button{border:0;background:var(--rose);color:white;width:3rem;font-size:1.6rem;cursor:pointer}
+.primary-nav{align-items:center;gap:1rem;font-size:.9rem}
+.catalog-page{width:min(94%,1370px)}
+.catalog-page h1{font-size:clamp(2.2rem,4vw,3.8rem);max-width:900px}
+.catalog-toolbar{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin:2rem 0 1rem}
+.catalog-search{display:grid;gap:.35rem;width:min(100%,500px);font-weight:600}
+.catalog-search input,.catalog-filters select{font:inherit;border:1px solid #cab4bd;border-radius:.5rem;background:white;padding:.65rem .7rem;width:100%;min-width:0;color:var(--ink)}
+.catalog-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;background:var(--pink);padding:1.3rem;border-radius:1rem}
+.catalog-filters label{display:grid;gap:.4rem;font-size:.87rem;font-weight:600}
+.catalog-page .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plant-picture{aspect-ratio:4/3;background:#f0ede8;display:grid;place-items:center;color:var(--muted)}
+.plant-picture img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.card h2{font-size:1.3rem;line-height:1.25}
+.latin{font-style:italic;color:var(--muted);font-size:.88rem}
+.plant-facts{background:#f5f4f3;border-collapse:collapse;width:100%;font-size:.8rem;margin:1rem 0}
+.plant-facts th,.plant-facts td{padding:.45rem .5rem;border-bottom:1px solid #e6e3e1;text-align:left;vertical-align:top}
+.plant-facts th{font-weight:500;width:46%}
+.plant-price{font-weight:700;color:var(--rose);font-size:1.22rem}
+.plant-stock{font-size:.88rem;color:var(--olive)}
+.page>details{padding:1rem 0;border-bottom:1px solid var(--line)}
+@media(max-width:1150px){.site-header .header-inner{grid-template-columns:auto 1fr;gap:1rem}.primary-nav{grid-column:1/-1;justify-content:center}.catalog-page .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-header .header-inner{grid-template-columns:1fr}.header-brand{justify-content:space-between}.header-center{width:100%}.header-search{width:100%;max-width:none}.catalog-toolbar{flex-wrap:wrap}.browse-menu nav{left:0}.brand{font-size:1.15rem}.primary-nav{gap:1.2rem}}
+@media(max-width:420px){.catalog-page .grid{grid-template-columns:1fr}.primary-nav{gap:.7rem;font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
