@@ -16,7 +16,25 @@
   let lines = [];
   let totals;
   let sending = false;
+  const attemptKey = "kriszta-order-attempt-v1";
   let attempt = null;
+  try { attempt = JSON.parse(sessionStorage.getItem(attemptKey) || "null"); } catch {}
+  async function identifyAttempt(payload) {
+    const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(byte=>byte.toString(16).padStart(2,"0")).join("");
+    if (attempt && attempt.fingerprint !== hash) {
+      throw new Error("Egy korábbi küldés eredménye még nem tisztázott. Ismételd meg az eredeti adatokkal, vagy egyeztessünk telefonon.");
+    }
+    if (!attempt) {
+      attempt = {fingerprint:hash,requestId:crypto.randomUUID()};
+      sessionStorage.setItem(attemptKey,JSON.stringify(attempt));
+    }
+    return attempt.requestId;
+  }
+  function clearAttempt() {
+    attempt = null;
+    try { sessionStorage.removeItem(attemptKey); } catch {}
+  }
   let deliveryKind = "none";
 
   function glsQuote() {
@@ -186,7 +204,11 @@
         if (!trusted || event.data?.type !== "kriszta-order-result" || event.data.requestId !== payload.requestId) return;
         cleanup();
         if (event.data.ok) resolve(event.data);
-        else reject(new Error(event.data.message || "A rendelés nem rögzíthető."));
+        else {
+          const error = new Error(event.data.message || "A rendelés nem rögzíthető.");
+          error.definitive = event.data.definitive === true;
+          reject(error);
+        }
       };
       const timeout = setTimeout(()=> {
         cleanup();
@@ -213,9 +235,17 @@
     refreshTotals();
     if (submit.disabled || !form.reportValidity()) return;
     const payload = buildPayload();
-    const encoded = JSON.stringify(payload);
-    if (!attempt || attempt.encoded !== encoded) attempt = {encoded,requestId:crypto.randomUUID()};
-    const sent = {...payload,requestId:attempt.requestId};
+    sending = true;
+    submit.disabled = true;
+    let requestId;
+    try { requestId = await identifyAttempt(payload); }
+    catch (error) {
+      sending = false;
+      status.textContent = error.message;
+      refreshTotals();
+      return;
+    }
+    const sent = {...payload,requestId};
     sending = true;
     form.inert = true;
     render();
@@ -229,7 +259,7 @@
         const remaining = item.quantity - (ordered?.quantity || 0);
         return remaining > 0 ? [{...item,quantity:remaining}] : [];
       })).catch(()=>{status.textContent += " A kosár helyi törlése nem sikerült; a rendelést már rögzítettük.";});
-      attempt = null;
+      clearAttempt();
       form.hidden = true;
       empty.hidden = true;
       list.replaceChildren();
@@ -238,6 +268,7 @@
       list.append(confirmation);
     } catch (error) {
       status.textContent = error.message;
+      if (error.definitive) clearAttempt();
     } finally {
       sending = false;
       form.inert = false;

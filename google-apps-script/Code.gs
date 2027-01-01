@@ -150,6 +150,7 @@ function resultPage_(result) {
 function doPost(event) {
   let payload;
   let lock;
+  let writeStarted = false;
   try {
     const raw = event && event.parameter && event.parameter.payload;
     if (!raw || raw.length > 200000) throw new Error("Hibás rendelési kérés.");
@@ -163,14 +164,15 @@ function doPost(event) {
     if (existing) return resultPage_({type:"kriszta-order-result",ok:true,requestId:payload.requestId,orderId:payload.requestId});
     const order = prepareOrder_(payload,loadCatalog_(),new Date());
     const startRow = sheet.getLastRow()+1;
-    sheet.getRange(startRow,1,order.values.length,ORDER_SETTINGS.headers.length).setValues(order.values);
     sheet.getRange(startRow,11,order.values.length,1).setNumberFormat("yyyy-mm-dd hh:mm:ss");
+    writeStarted = true;
+    sheet.getRange(startRow,1,order.values.length,ORDER_SETTINGS.headers.length).setValues(order.values);
     SpreadsheetApp.flush();
     return resultPage_({type:"kriszta-order-result",ok:true,requestId:payload.requestId,orderId:order.orderId});
   } catch (error) {
     console.error(error);
     const known = error instanceof Error ? error.message : "A rendelés nem rögzíthető.";
-    return resultPage_({type:"kriszta-order-result",ok:false,requestId:payload && payload.requestId || "",message:known});
+    return resultPage_({type:"kriszta-order-result",ok:false,requestId:payload && payload.requestId || "",message:known,definitive:!writeStarted});
   } finally {
     if (lock && lock.hasLock()) lock.releaseLock();
   }
