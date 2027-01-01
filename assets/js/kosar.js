@@ -38,10 +38,10 @@
   let deliveryKind = "none";
 
   function glsQuote() {
-    if (!lines.length || lines.some(line=>!line.row || !(shop.number(line.row["Csomagsúly kg"]) > 0))) {
-      return {fee:null,reason:"A GLS-díjhoz minden növénynél szükséges a Csomagsúly kg adat."};
+    if (!lines.length || lines.some(line=>!line.row || !(shop.number(line.row["Súly (g)"]) > 0))) {
+      return {fee:null,reason:"A GLS-díjhoz minden növénynél szükséges a Súly (g) adat."};
     }
-    const kilograms = Math.ceil((lines.reduce((sum,line)=>sum+shop.number(line.row["Csomagsúly kg"])*line.quantity,0)-1e-8)*10)/10;
+    const kilograms = Math.ceil((lines.reduce((sum,line)=>sum+shop.number(line.row["Súly (g)"])/1000*line.quantity,0)-1e-8)*10)/10;
     if (kilograms < 3.1 && !config.glsBelow31Allowed) return {fee:null,reason:"A 3,1 kg alatti GLS-csomag díja egyeztetés alatt áll."};
     if (kilograms > 15) return {fee:null,reason:"15 kg felett külön szállítási egyeztetés szükséges."};
     return {fee:kilograms <= 5 ? 2800 : kilograms <= 10 ? 3000 : 3600,reason:"Becsült csomagsúly: " + kilograms.toLocaleString("hu-HU") + " kg."};
