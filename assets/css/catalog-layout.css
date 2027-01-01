@@ -42,3 +42,5 @@ summary{cursor:pointer}
 @media(max-width:750px){.catalog-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-page .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-header .header-inner{grid-template-columns:1fr}.header-brand{justify-content:space-between}.header-center{width:100%}.header-search{width:100%;max-width:none}.catalog-toolbar{flex-wrap:wrap}.browse-menu nav{left:0}.brand{font-size:1.15rem}.primary-nav{gap:1.2rem}}
 @media(max-width:420px){.catalog-page .grid{grid-template-columns:1fr}.primary-nav{gap:.7rem;font-size:.83rem}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
+
+.brand-logo{width:60px;height:60px;object-fit:contain;border-radius:50%;flex-shrink:0}

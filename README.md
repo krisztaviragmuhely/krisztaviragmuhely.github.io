@@ -36,4 +36,4 @@ A képeket az `assets/img/` mappába töltsd fel. A `Kép` oszlop lehet teljes �
 
 A szűrők az Excelből töltik fel az értékeket. A Szín a Virágszín oszlopra épül, a Virágzási időszak pedig a Virágzási idő kezdete és Virágzási idő vége közötti hónapokat tartalmazza. A menü szárazságtűrő csoportjai a Jó és Kiváló besorolásokat foglalják össze. Az ár, készlet és cserépméret hiányzó értékei Nincs megadva jelzést kapnak.
 
-Az ÁSZF oldalon egyelőre a feltöltésre váró dokumentum jelzése található. A fejléc a korábbi K-monogramot használja, a végleges logófájlt az assets/img/ mappába lehet feltölteni.
+Az ÁSZF oldalon egyelőre a feltöltésre váró dokumentum jelzése található. A fejléc az assets/img/logo.jpg logót használja, amely a Virágműhely nyilvános Facebook-profilképének másolata.
