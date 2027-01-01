@@ -84,6 +84,8 @@
         if (!value) return true;
         if (value === "__tolerant") return /^(jo|kivalo|magas)/.test(catalog.normalize(row[field]));
         if (field === "Virágzási időszak") return row.months.includes(value);
+        if (field === "Fényigény" && catalog.normalize(value) === "napos") return /napos/.test(catalog.normalize(row[field]));
+        if (field === "Kategória" && catalog.normalize(value) === "evelo") return /^evelo/.test(catalog.normalize(row[field]));
         if (field === "Fényigény" && catalog.normalize(value) === "arnyek") return /arnyek/.test(catalog.normalize(row[field]));
         if (field === "Kategória" && catalog.normalize(value) === "diszcserje") return /cserje/.test(catalog.normalize(row[field]));
         return row[field] === value;
