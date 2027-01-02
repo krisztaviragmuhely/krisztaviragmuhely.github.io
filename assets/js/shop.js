@@ -98,7 +98,23 @@ window.KrShop = (() => {
       window.dispatchEvent(new Event(changed));
     }
   });
-  document.addEventListener("DOMContentLoaded",updateBadge);
+  function mountCartTab() {
+    if (!/(?:^|\/)(?:katalogus|noveny)\.html$/.test(location.pathname) || document.querySelector(".floating-cart-tab")) return;
+    const link = element("a",undefined,"floating-cart-tab");
+    link.href = "kosar.html";
+    const icon = element("span","🛒","floating-cart-icon");
+    icon.setAttribute("aria-hidden","true");
+    const text = element("span","Kosár tartalmának megtekintése");
+    const count = element("span",undefined,"floating-cart-count");
+    count.setAttribute("data-cart-count","");
+    count.setAttribute("aria-label","Kosárban lévő darabszám");
+    link.append(icon,text,count);
+    document.body.append(link);
+    document.body.classList.add("has-floating-cart");
+    updateBadge();
+  }
+  document.addEventListener("DOMContentLoaded",()=>{mountCartTab();updateBadge();});
+  if (document.readyState !== "loading") mountCartTab();
   updateBadge();
   return {read,change,keyOf,stock,number,money,controls,detailsUrl,element,changed,MAX_QUANTITY};
 })();
